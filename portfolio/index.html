@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KUUNA Lab｜AI動画クリエイター ポートフォリオ</title>
+<meta name="description" content="KUUNA Lab のAI動画ポートフォリオ。AIアニメから商品・お店のPR動画まで。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --ink:#1a1a1a;
+    --sub:#6b6b6b;
+    --line:#ececec;
+    --soft:#f6f6f4;
+    --accent:#c8862b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  /* ヘッダー */
+  header{padding:88px 0 56px;text-align:center}
+  .brand{
+    font-family:"Inter",sans-serif;font-weight:700;
+    font-size:clamp(40px,8vw,68px);letter-spacing:.02em;line-height:1.1;
+  }
+  .role{
+    display:inline-block;margin-top:16px;
+    font-size:15px;font-weight:500;letter-spacing:.2em;color:var(--accent);
+  }
+  .lead{margin-top:28px;font-size:clamp(15px,2.2vw,17px);color:#333}
+  .lead span{display:block}
+
+  /* 作品 */
+  .works{padding:24px 0 40px}
+  .work{padding:56px 0;border-top:1px solid var(--line)}
+  .work:first-child{border-top:none;padding-top:24px}
+  .num{
+    font-family:"Inter",sans-serif;font-weight:700;font-size:13px;
+    letter-spacing:.15em;color:var(--accent);
+  }
+  .title{font-size:clamp(22px,3.6vw,30px);font-weight:700;margin:4px 0 20px;line-height:1.4}
+
+  .media{background:#000;border-radius:14px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.12)}
+  .media video{display:block;width:100%;height:auto}
+
+  .info{
+    margin-top:24px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+    border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  }
+  .info div{padding:14px 18px;border-left:1px solid var(--line)}
+  .info div:first-child{border-left:none}
+  .info dt{font-size:12px;color:var(--sub);letter-spacing:.08em}
+  .info dd{font-size:15px;font-weight:500;margin-top:2px}
+  .info .purpose{grid-column:1 / -1;border-left:none;border-bottom:1px solid var(--line);background:var(--soft)}
+  .tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .tools li{list-style:none;font-size:13px;padding:2px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+
+  /* 縦型の作品：PCでは横並び */
+  .work.vertical .body{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:40px;align-items:center}
+  .work.vertical .media{max-width:380px}
+  .work.vertical .info{grid-template-columns:1fr;margin-top:0}
+  .work.vertical .info div{border-left:none;border-top:1px solid var(--line)}
+  .work.vertical .info div:first-child{border-top:none}
+  .work.vertical .info .purpose{border-bottom:none}
+  .work.vertical .info .tools-cell{grid-column:auto}
+
+  .info .tools-cell{grid-column:span 2}
+
+  /* 連絡先 */
+  footer{background:var(--soft);padding:72px 0 56px;text-align:center;margin-top:24px}
+  footer h2{font-family:"Inter",sans-serif;font-size:13px;letter-spacing:.2em;color:var(--accent)}
+  footer p.msg{margin-top:12px;font-size:16px}
+  .contact{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:28px}
+  .contact a{
+    display:inline-flex;align-items:center;gap:10px;min-width:300px;justify-content:center;
+    padding:14px 24px;border-radius:999px;text-decoration:none;color:var(--ink);
+    background:#fff;border:1px solid var(--line);font-weight:500;transition:.2s;
+  }
+  .contact a:hover{border-color:var(--ink)}
+  .contact a.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .contact a.main:hover{opacity:.85}
+  .contact small{color:inherit;opacity:.6;font-size:12px}
+  .copy{margin-top:48px;font-size:12px;color:var(--sub);font-family:"Inter",sans-serif}
+
+  /* スマホ */
+  @media (max-width:720px){
+    header{padding:64px 0 40px}
+    .work{padding:44px 0}
+    .media{border-radius:10px}
+    .info{grid-template-columns:1fr 1fr}
+    .info div:nth-child(3){border-left:none}
+    .info div:nth-child(n+3){border-top:1px solid var(--line)}
+    .info .purpose{border-top:none!important}
+    .info .tools-cell{grid-column:1 / -1;border-left:none}
+    .work.vertical .body{grid-template-columns:1fr;gap:24px}
+    .work.vertical .media{max-width:340px;margin:0 auto}
+    .contact a{min-width:0;width:100%}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1 class="brand">KUUNA Lab</h1>
+    <p class="role">AI動画クリエイター</p>
+    <p class="lead">
+      <span>アニメ調のショート作品から、商品・お店のPR動画まで作ります。</span>
+      <span>キャラ・背景づくり、動画生成、BGM、編集までひとりで仕上げます。</span>
+    </p>
+  </div>
+</header>
+
+<main class="works">
+  <div class="wrap">
+
+    <!-- 作品01 -->
+    <article class="work">
+      <p class="num">WORKS 01</p>
+      <h2 class="title">HOWL ― Ember &amp; Paw ―</h2>
+      <div class="media">
+        <video src="videos/work01_howl.mp4" poster="images/work01_howl.jpg" controls playsinline preload="metadata"></video>
+      </div>
+      <dl class="info">
+        <div class="purpose"><dt>何のための動画か</dt><dd>オリジナルAIアニメ（オープニング風ショート作品）</dd></div>
+        <div><dt>長さ</dt><dd>32秒</dd></div>
+        <div><dt>制作日数</dt><dd>5日</dd></div>
+        <div class="tools-cell"><dt>使ったツール</dt><dd><ul class="tools"><li>Codex（画像生成）</li><li>Higgsfield / Seedance 2.0</li><li>Suno</li><li>Filmora</li></ul></dd></div>
+      </dl>
+    </article>
+
+    <!-- 作品02 -->
+    <article class="work">
+      <p class="num">WORKS 02</p>
+      <h2 class="title">初夏の百花蜜</h2>
+      <div class="media">
+        <video src="videos/work02_honey.mp4" poster="images/work02_honey.jpg" controls playsinline preload="metadata"></video>
+      </div>
+      <dl class="info">
+        <div class="purpose"><dt>何のための動画か</dt><dd>自家製はちみつの商品PR動画（実写風）</dd></div>
+        <div><dt>長さ</dt><dd>15秒</dd></div>
+        <div><dt>制作日数</dt><dd>4日</dd></div>
+        <div class="tools-cell"><dt>使ったツール</dt><dd><ul class="tools"><li>Codex（画像生成）</li><li>Higgsfield / Seedance 2.0</li><li>Suno</li><li>ElevenLabs</li><li>Filmora</li></ul></dd></div>
+      </dl>
+    </article>
+
+    <!-- 作品03（縦型） -->
+    <article class="work vertical">
+      <p class="num">WORKS 03</p>
+      <h2 class="title">いい休日だった</h2>
+      <div class="body">
+        <div class="media">
+          <video src="videos/work03_beer.mp4" poster="images/work03_beer.jpg" controls playsinline preload="metadata"></video>
+        </div>
+        <dl class="info">
+          <div class="purpose"><dt>何のための動画か</dt><dd>クラフトビールバーの瓶ビール販促広告（SNS向け縦型・実写風）</dd></div>
+          <div><dt>長さ</dt><dd>15秒</dd></div>
+          <div><dt>制作日数</dt><dd>2日</dd></div>
+          <div class="tools-cell"><dt>使ったツール</dt><dd><ul class="tools"><li>Codex（画像生成）</li><li>Higgsfield / Seedance 2.0</li><li>Hailuo 02</li><li>Suno</li><li>Filmora</li></ul></dd></div>
+        </dl>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>CONTACT</h2>
+    <p class="msg">動画制作のご相談・ご依頼はお気軽にどうぞ。</p>
+    <div class="contact">
+      <a class="main" href="mailto:kuunalab.info@gmail.com">✉ kuunalab.info@gmail.com</a>
+      <a href="https://www.instagram.com/kuuna.lab/" target="_blank" rel="noopener">Instagram @kuuna.lab <small>DMでもOK</small></a>
+    </div>
+    <p class="copy">© 2026 KUUNA Lab</p>
+  </div>
+</footer>
+
+</body>
+</html>
